@@ -1,0 +1,50 @@
+:root {
+    --bg-color: #0d0d0d;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --accent-color: #0070f3;
+    --accent-glow: rgba(0, 112, 243, 0.4);
+    --secondary-accent: #7928ca;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 20% 20%, rgba(121, 40, 202, 0.15) 0%, transparent 40%), radial-gradient(circle at 80% 80%, rgba(0, 112, 243, 0.15) 0%, transparent 40%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+.container {
+    width: 100%;
+    max-width: 1100px;
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+header { text-align: center; margin-bottom: 3rem; }
+header h1 { font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.main-content { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; }
+.input-group { margin-bottom: 1.5rem; }
+.input-row { display: flex; gap: 1rem; }
+.input-row .input-group { flex: 1; }
+input, select, textarea {
+    width: 100%; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border);
+    border-radius: 12px; padding: 0.8rem; color: white; font-size: 1rem;
+}
+.submit-btn {
+    width: 100%; background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-accent) 100%);
+    color: white; border: none; padding: 1rem; border-radius: 12px; font-weight: 600; cursor: pointer; transition: transform 0.2s;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -5px var(--accent-glow); }
+.service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.service-item { display: flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.03); padding: 0.5rem; border-radius: 8px; border: 1px solid var(--glass-border); cursor: pointer; }
+.other-input-group { max-height: 0; overflow: hidden; transition: 0.4s; opacity: 0; }
+.other-input-group.active { max-height: 100px; opacity: 1; margin: 10px 0; }

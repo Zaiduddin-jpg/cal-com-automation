@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pyaar Event Design | Scheduling</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pyaar Event Design</h1>
+            <p>Bespoke planning and design. Start your journey below.</p>
+        </header>
+        <form id="scheduleForm">
+            <div class="main-content">
+                <div class="form-section">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Celebrating</label>
+                        <div class="service-grid">
+                            <label class="service-item"><input type="checkbox" name="event_type" value="Wedding"> Wedding</label>
+                            <label class="service-item"><input type="checkbox" name="event_type" value="Corporate"> Corporate</label>
+                            <label class="service-item"><input type="checkbox" id="otherCheckbox" name="event_type" value="Other"> Other</label>
+                        </div>
+                    </div>
+                    <div id="otherEventGroup" class="other-input-group">
+                        <input type="text" id="other_event" name="other_event" placeholder="Tell us more...">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group"><label>Event Date</label><input type="date" name="event_date"></div>
+                        <div class="input-group"><label>Event Time</label><input type="time" name="event_time"></div>
+                    </div>
+                    <div class="input-group"><label>Event Location</label><input type="text" name="event_location" placeholder="Venue"></div>
+                    <div class="input-group"><label>Your Vision</label><textarea name="vision" rows="3" placeholder="Describe your dream details..."></textarea></div>
+                </div>
+                <div class="scheduler-section">
+                    <h2>Select Date & Time</h2>
+                    <div id="cal-embed" style="width:100%;height:500px;"></div>
+                    <button type="submit" class="submit-btn" id="submitBtn">Confirm Meeting Request</button>
+                    <p style="text-align:center; font-size:0.8rem; margin-top:10px; color:#a0a0a0;">Secure your slot by picking a time, then confirm intake.</p>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script src="https://api.cal.com/embed/embed.js"></script>
+    <script>
+        Cal("init", { origin: "https://cal.com" });
+        Cal("inline", { elementOrSelector: "#cal-embed", calLink: "{{ cal_link }}", theme: "dark" });
+        
+        document.getElementById('otherCheckbox').onclick = function() {
+            document.getElementById('otherEventGroup').classList.toggle('active', this.checked);
+        };
+
+        document.getElementById('scheduleForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = 'Creating Request...';
+            btn.disabled = true;
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            data.event_types = Array.from(formData.getAll('event_type'));
+
+            const response = await fetch('/api/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            if (result.status === 'success') {
+                alert('Success! Pyaar Event Design will see you soon.');
+                btn.innerText = 'Sent!';
+            } else {
+                alert('Error: ' + result.message);
+                btn.innerText = 'Confirm Meeting Request';
+                btn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>
